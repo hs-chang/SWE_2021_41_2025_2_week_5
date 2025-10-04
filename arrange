@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Moves each file in ./files/ to the folder matching its first letter (case-insensitive)
+
+set -euo pipefail
+
+for path in files/*; do
+  [ -f "$path" ] || continue
+
+  name="$(basename "$path")"
+  first="${name:0:1}"
+  lower="$(printf '%s' "$first" | tr 'A-Z' 'a-z')"
+
+  if [[ "$lower" =~ [a-z] ]]; then
+    mv -- "$path" "$lower/"
+  else
+    echo "Skipping '$name' (not starting with a-z)"
+  fi
+done
